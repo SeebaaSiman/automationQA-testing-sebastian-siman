@@ -1,0 +1,19 @@
+{
+  "nuevo_post": {
+    "title": "Framework de automatización",
+    "body": "Post creado desde las pruebas automatizadas con requests",
+    "userId": 1
+  },
+  "post_actualizado": {
+    "id": 1,
+    "title": "Título actualizado",
+    "body": "Contenido actualizado desde las pruebas",
+    "userId": 1
+  },
+  "nuevo_comentario": {
+    "name": "Comentario de prueba",
+    "email": "qa@example.com",
+    "body": "Comentario creado en el flujo encadenado"
+  },
+  "usuarios_a_consultar": [1, 2, 3]
+}

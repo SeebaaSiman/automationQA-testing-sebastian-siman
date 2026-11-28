@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Entorno virtual
+venv/
+.venv/
+
+# Reportes, capturas y logs generados en cada ejecución
+reports/
+
+# Editores
+.vscode/
+ 

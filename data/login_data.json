@@ -1,0 +1,41 @@
+{
+  "usuarios_validos": [
+    {"username": "standard_user", "password": "secret_sauce"},
+    {"username": "problem_user", "password": "secret_sauce"},
+    {"username": "performance_glitch_user", "password": "secret_sauce"},
+    {"username": "error_user", "password": "secret_sauce"},
+    {"username": "visual_user", "password": "secret_sauce"}
+  ],
+  "usuarios_invalidos": [
+    {
+      "caso": "usuario_bloqueado",
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "error_esperado": "Sorry, this user has been locked out."
+    },
+    {
+      "caso": "password_incorrecta",
+      "username": "standard_user",
+      "password": "clave_incorrecta",
+      "error_esperado": "Username and password do not match any user in this service"
+    },
+    {
+      "caso": "usuario_inexistente",
+      "username": "usuario_que_no_existe",
+      "password": "secret_sauce",
+      "error_esperado": "Username and password do not match any user in this service"
+    },
+    {
+      "caso": "usuario_vacio",
+      "username": "",
+      "password": "secret_sauce",
+      "error_esperado": "Username is required"
+    },
+    {
+      "caso": "password_vacia",
+      "username": "standard_user",
+      "password": "",
+      "error_esperado": "Password is required"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {"caso": "un_producto", "productos": ["Sauce Labs Backpack"]},
+  {"caso": "dos_productos", "productos": ["Sauce Labs Backpack", "Sauce Labs Bike Light"]},
+  {
+    "caso": "tres_productos",
+    "productos": ["Sauce Labs Bolt T-Shirt", "Sauce Labs Fleece Jacket", "Sauce Labs Onesie"]
+  }
+]

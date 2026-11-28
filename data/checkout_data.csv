@@ -1,0 +1,5 @@
+caso,first_name,last_name,postal_code,resultado_esperado
+datos_completos,Juan,Perez,1425,OK
+sin_nombre,,Perez,1425,Error: First Name is required
+sin_apellido,Juan,,1425,Error: Last Name is required
+sin_codigo_postal,Juan,Perez,,Error: Postal Code is required

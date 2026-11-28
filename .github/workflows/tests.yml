@@ -1,0 +1,49 @@
+# Ejecuta todas las pruebas automatizadas en cada push / pull request
+# y guarda el reporte HTML, el log y las capturas como artefacto descargable.
+name: Pruebas automatizadas
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch: # permite ejecutarlo manualmente desde la pestaña Actions
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Google Chrome ya viene instalado en ubuntu-latest; Selenium Manager descarga el driver.
+      # --reruns 1 (pytest-rerunfailures): reintenta una vez los tests que fallan por inestabilidad
+      # de la red o del sitio, para que un fallo esporádico no rompa todo el pipeline.
+      - name: Ejecutar pruebas de UI y API (Pytest)
+        run: pytest --browser chrome --headless --reruns 1 --reruns-delay 2
+
+      # Escenarios BDD escritos en Gherkin (carpeta features/)
+      - name: Ejecutar escenarios BDD (Behave)
+        if: always() # se ejecutan aunque haya fallado algún test de Pytest
+        run: behave -D browser=chrome -D headless=true
+
+      - name: Publicar reportes como artefacto
+        if: always() # se suben también cuando hay pruebas fallidas
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas-${{ github.run_number }}
+          path: reports/
+          # retention-days: 14
