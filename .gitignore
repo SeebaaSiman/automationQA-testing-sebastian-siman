@@ -13,3 +13,6 @@ reports/
 # Editores
 .vscode/
  
+
+# Salida extra de Behave cuando se combinan formatos (ej. behave --format progress)
+*.output

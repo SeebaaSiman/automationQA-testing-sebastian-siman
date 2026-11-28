@@ -25,6 +25,14 @@ class CartPage(BasePage):
             "/ancestor::div[@data-test='inventory-item']//button",
         )
 
+    def wait_until_loaded(self):
+        # Sauce Demo es una app React: la URL cambia a cart.html antes de que se dibuje el carrito,
+        # y el catálogo usa los mismos data-test. Se espera un elemento exclusivo del carrito
+        # (botón Checkout) para no leer productos del catálogo que ya no existen (StaleElement).
+        self.wait_for_url(self.PATH)
+        self.find(self.CHECKOUT_BUTTON)
+        return self
+
     def get_items_count(self):
         return self.count(self.CART_ITEMS)
 

@@ -97,9 +97,7 @@ class InventoryPage(BasePage):
 
         logger.info("Navegando al carrito")
         self.click(self.CART_LINK)
-        cart = CartPage(self.driver)
-        cart.wait_for_url(CartPage.PATH)
-        return cart
+        return CartPage(self.driver).wait_until_loaded()
 
     # ---------- Sesión ----------
     def logout(self):
